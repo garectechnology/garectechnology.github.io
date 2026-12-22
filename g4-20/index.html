@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>G4.20 — 3D beta · Garec</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* jen pro tuto stránku */
+    body { background: var(--dark-bg); color: #fff; }
+    .viewer { position: relative; height: 75vh; margin: 0 var(--pad) 2.5rem; background: #111; }
+    .viewer canvas { display: block; width: 100%; height: 100%; }
+    .viewer .msg {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      padding: 2rem; text-align: center; font-size: 21px; color: #888;
+    }
+    .badge { font-size: 1.3125rem; opacity: .6; margin-left: .5em; }
+    .page-intro { max-width: 780px; padding: 0 var(--pad); margin-bottom: 2.5rem; font-size: 21px; line-height: 1.23; }
+    .page-intro a { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a href="../" class="logo"><img src="https://supr.space/wp-content/uploads/2025/08/asset-17.svg" alt="Garec"></a>
+    <div class="header-bar">
+      <span class="header-title">G4.20<span class="badge">3D beta</span></span>
+      <a href="../" class="info-link">zpět</a>
+    </div>
+  </header>
+
+  <div class="page-intro">
+    <p>Táhni myší pro otočení, kolečkem přibliž.</p>
+  </div>
+
+  <!-- 3D model: soubor model.glb ve stejné složce -->
+  <div class="viewer" id="viewer">
+    <div class="msg" id="msg">Načítám model…</div>
+  </div>
+
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>

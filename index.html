@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow"> <!-- zkušební verze: smaž, až má web jít do vyhledávačů -->
+  <title>Garec</title>
+  <meta name="description" content="Garec — Frame Builders, Slightly Unpredictable Technology Tiger. Brno.">
+  <!-- Font Neue Haas Grotesk (Adobe Fonts): až autor přidá doménu do kitu, odkomentuj:
+  <link rel="stylesheet" href="https://use.typekit.net/otg0yoc.css"> -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HLAVIČKA -->
+  <header class="header">
+    <a href="./" class="logo"><img src="https://supr.space/wp-content/uploads/2025/08/asset-17.svg" alt="Garec"></a>
+    <div class="header-bar">
+      <a href="#info" class="info-link">info</a>
+    </div>
+  </header>
+
+  <!-- SEZNAM KOL (plní js/app.js z data/kola.js) -->
+  <main class="projects" id="projects"></main>
+
+  <!-- PATIČKA -->
+  <footer class="footer">
+    <p><a href="https://www.instagram.com/garec_technology_tiger/" target="_blank" rel="noopener">instagram</a></p>
+    <p>garectechnology@gmail.com</p>
+  </footer>
+
+  <!-- INFO (otevírá se přes #info) -->
+  <div class="modal modal-info" id="info" hidden>
+    <header class="header">
+      <a href="./" class="logo"><img src="https://supr.space/wp-content/uploads/2025/08/asset-17.svg" alt="Garec"></a>
+    </header>
+    <div class="info-cols">
+      <p>garectechnology@gmail.com<br>
+        <a href="https://www.instagram.com/garec_technology_tiger/" target="_blank" rel="noopener">instagram</a></p>
+      <p><a href="https://maps.app.goo.gl/aXWkp75yqm9dbcLn8" target="_blank" rel="noopener">Riegrova 44, Brno</a></p>
+      <p>Michal Boda<br>
+        Martin Dvořák<br>
+        <a href="https://www.michalondracek.cz/" target="_blank" rel="noopener">Michal Ondráček</a><br>
+        <a href="https://supr.space/radim-horacek/" target="_blank" rel="noopener">Radim Horáček</a></p>
+    </div>
+    <a href="#" class="modal-close" aria-label="Zavřít"><svg viewBox="0 0 40 40"><path d="M2 2l36 36M38 2L2 38"/></svg></a>
+  </div>
+
+  <!-- DETAIL KOLA (otevírá se přes #id-kola, obsah plní js/app.js) -->
+  <div class="modal modal-project" id="project" hidden>
+    <div class="project-content"></div>
+    <a href="#" class="modal-close" aria-label="Zavřít"><svg viewBox="0 0 40 40"><path d="M2 2l36 36M38 2L2 38"/></svg></a>
+  </div>
+
+  <script src="data/kola.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
