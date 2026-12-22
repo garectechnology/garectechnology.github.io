@@ -107,6 +107,9 @@ a { color: inherit; text-decoration: none; transition: color .3s; }
 .modal-project.svetle { background: var(--light-bg); color: #000; }
 .modal-project.tmave .modal-close { color: #fff; }
 
+/* Odkaz „3D (beta)“ pod fotkami, o řádek níž */
+.modal-project .beta { margin-top: 1.23em; }
+
 /* Galerie: w12 = celá šířka, w6 = polovina, w4 = třetina */
 .gallery { display: flex; flex-wrap: wrap; gap: var(--gap); padding: 0 var(--pad); }
 .g-item img { width: 100%; }

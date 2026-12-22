@@ -23,7 +23,7 @@ const L_VANTA = { text: 'Vanta lab', url: 'https://www.vantalab.cz/' };
 
 // tema: 'tmave' (černé pozadí, bílý text) | 'svetle' (bílé pozadí, černý text)
 // galerie: w = šířka 12 (celá) | 6 (polovina) | 4 (třetina); stred: true = na střed, užší
-// beta: odkaz na podstránku s 3D modelem (nepovinné)
+// beta: odkaz na podstránku s 3D modelem, zobrazí se pod fotkami jako „3D (beta)“ (nepovinné)
 
 window.KOLA = [
   {
@@ -48,6 +48,7 @@ window.KOLA = [
     cover: IMG + '2026/11/g42cover-scaled-960x1200-fit.webp',
     odkazy: [L_GAREC, L_RADIM],
     text: ['G 4.2 Gravel 2026 MD', TYM, `foto: ${FILKO}`],
+    beta: 'g4-20/',
     galerie: [
       { src: IMG + '2026/11/garec-050-edit-2880x1200-fit.webp', w: 12 },
     ],
