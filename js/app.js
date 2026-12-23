@@ -14,7 +14,7 @@ $('#projects').innerHTML = KOLA.map((k) => `
 function renderProject(k) {
   const odkazy = k.odkazy.map((o) => `<li><a href="${o.url}">${o.text}</a></li>`).join('');
   const text = k.text.map((t) => `<p>${t}</p>`).join('');
-  const beta = k.beta ? `<div class="text-intro beta"><p><a href="${k.beta}">3D (beta)</a></p></div>` : '';
+  const beta = k.beta ? `<p><a href="${k.beta}">3D (beta)</a></p>` : '';
   const galerie = k.galerie.map((g) =>
     `<div class="g-item w${g.w}${g.stred ? ' stred' : ''}"><img src="${g.src}" alt="" loading="lazy"></div>`).join('');
 
@@ -23,9 +23,8 @@ function renderProject(k) {
   modal.querySelector('.project-content').innerHTML = `
     <div class="header-bar"><span class="header-title">${k.nazev}</span></div>
     <div class="text-intro"><ul>${odkazy}</ul></div>
-    <div class="text-intro">${text}</div>
-    <div class="gallery">${galerie}</div>
-    ${beta}`;
+    <div class="text-intro">${text}${beta}</div>
+    <div class="gallery">${galerie}</div>`;
   return modal;
 }
 
