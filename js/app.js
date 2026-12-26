@@ -1,14 +1,49 @@
-// Vykreslí seznam kol a otevírá detail / info podle adresy (#g4-2, #info).
+// Vykreslí stěnu kol a otevírá detail / info podle adresy (#g4-2, #info).
 // Obsah se upravuje v data/kola.js, tady není potřeba nic měnit.
 
 const $ = (sel) => document.querySelector(sel);
 
-// --- Seznam kol na hlavní stránce ---
-$('#projects').innerHTML = KOLA.map((k) => `
-  <article class="item">
-    <a href="#${k.id}" class="img"><img src="${k.cover}" alt="${k.nazev}" loading="lazy"></a>
-    <h2><a href="#${k.id}">${k.nazev}</a></h2>
-  </article>`).join('');
+// --- Stěna kol na hlavní stránce ---
+// Jeden sloupec je vždy otevřený (barevná fotka + popisek), ostatní jsou sbalené pruhy.
+let otevrene = 0; // index otevřeného kola po načtení (0 = první v data/kola.js)
+
+function pruh(k) {
+  return k.pruh.map(([barva, w]) => `<span style="flex:${w};background:${barva}"></span>`).join('');
+}
+
+function popisek(k) {
+  const tym = k.text.slice(1).join(', ').replace(/<br>/g, ', ');
+  const beta = k.beta ? ` · <a href="${k.beta}">3D (beta)</a>` : '';
+  return `${k.text[0]} — ${tym} · <a href="#${k.id}">detail</a>${beta}`;
+}
+
+function renderWall() {
+  $('#wall').innerHTML = KOLA.map((k, i) => {
+    const open = i === otevrene;
+    const [h, x, y] = k.vyrez;
+    const vyrez = open ? '' : `style="--h:${h};transform:translate(-${x}%,-${y}%)"`;
+    return `
+    <article class="col${open ? ' open' : ''}" data-i="${i}">
+      <a class="col-img" href="#${k.id}" aria-label="${open ? 'Detail' : 'Otevřít'} ${k.nazev}">
+        <img src="${k.foto}" alt="${k.nazev}" ${vyrez}>
+        <span class="pruh">${pruh(k)}</span>
+      </a>
+      <div class="cap">
+        <h2>${k.nazev}</h2>
+        ${open ? `<p>${popisek(k)}</p>` : ''}
+      </div>
+    </article>`;
+  }).join('');
+}
+
+// Klik na sbalený sloupec ho otevře; klik na otevřenou fotku vede na detail (#id)
+$('#wall').addEventListener('click', (e) => {
+  const col = e.target.closest('.col');
+  if (!col || !e.target.closest('.col-img')) return;
+  const i = +col.dataset.i;
+  if (i !== otevrene) { e.preventDefault(); otevrene = i; renderWall(); }
+});
+renderWall();
 
 // --- Detail kola ---
 function renderProject(k) {

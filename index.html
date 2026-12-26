@@ -14,19 +14,26 @@
 
   <!-- HLAVIČKA -->
   <header class="header">
-    <a href="./" class="logo"><img src="https://supr.space/wp-content/uploads/2025/08/asset-17.svg" alt="Garec"></a>
-    <div class="header-bar">
-      <a href="#info" class="info-link">info</a>
-    </div>
+    <a href="./" class="logo" aria-label="Garec">
+      <svg viewBox="0 0 1730 212" role="img" aria-label="Garec" fill="currentColor">
+        <path d="M322.7,89.5c-8.0-8.3-45.0-15.8-148.8-15.8-112.6,0-159.2,6.3-159.2,33.2s47.0,33.5,156.8,33.5c96.5,0,139.2-8.9,147.0-29.4-73.9,0-180.5.58-254.5,2.6v-14.1c83.5,3.4,184.6,4.6,268.1,1.7,0,65.0-20.2,110.0-160.9,110.0S0,172.2,0,106.3,41.3.87,171.6.87s157.7,49.9,160.0,88.7h-8.9Z"/>
+        <path d="M326.2,206.8c20.5-75.4,28.6-107.7,44.2-148.5C385.2,19.6,429.7,0,520.4,0s127.7,20.8,142.7,59.2c15.8,40.7,24.8,72.2,46.5,147.6h-78.8c-6.3-33.5-14.1-68.4-21.0-93.9-66.7-2.3-126.5-2.0-190.4,0-5.7,25.4-11.2,60.6-16.1,93.9h-76.8ZM514.9,103.1c112.6,0,122.7-8.6,121.9-18.7-.87-8.9-25.4-17.6-121.9-17.6s-119.0,8.6-120.1,17.6c-1.4,10.6,10.1,18.7,120.1,18.7Z"/>
+        <path d="M951.6,113.5c70.5,2.0,102.2,12.4,104.3,93.3h-93.3c-6.0-64.1-5.4-86.1-56.3-91.5-39-4.0-77.1-4.0-115.5-2.6.5,32.0,1.7,63.5,2.8,94.1h-74.2c2.0-68.4,2.3-136.0,0-202.2,279.6-8.6,323.8,11.8,323.8,57.7,0,30.3-29.7,45.3-91.5,47.0v4.0ZM958.5,82.9c0-10.1-5.4-23.6-168.1-17.9v36.6c164.4,2.0,168.1-7.5,168.1-18.7Z"/>
+        <path d="M1384.8,119.9c-2.8,48.2-20.2,91.3-160.9,91.3s-171.3-39-171.3-104.8S1093.9.87,1224.2.87s157.7,48.5,160.0,88.7h-6.0c-8.0-8.3-47.9-17.6-151.6-17.6-109.2,0-149.9,6.9-155.7,28.8,83.7,2.8,184.0,1.1,271.8-1.1v12.1c-87.8-.58-188.0-1.7-272.1-.29,4.6,21.9,45.3,28.8,153.7,28.8,96.5,0,145.9-5.4,154.5-20.5h6.0Z"/>
+        <path d="M1722.9,89.5c-8.3-8.3-56.6-18.7-154.5-18.7s-161.2,9.2-161.2,36.1,63.8,34.0,158.6,34.0c100.5,0,149.3-8.9,158.3-21.0h5.7c-2.8,48.2-29.4,91.3-164.4,91.3s-174.8-39-174.8-104.8S1432.8.87,1565.7.87s161.2,48.5,163.5,88.7h-6.3Z"/>
+      </svg>
+    </a>
+    <a href="#info" class="info-link">info</a>
   </header>
 
-  <!-- SEZNAM KOL (plní js/app.js z data/kola.js) -->
-  <main class="projects" id="projects"></main>
+  <!-- STĚNA KOL (plní js/app.js z data/kola.js) -->
+  <main class="wall" id="wall"></main>
 
   <!-- PATIČKA -->
   <footer class="footer">
-    <p><a href="https://www.instagram.com/garec_technology_tiger/" target="_blank" rel="noopener">instagram</a></p>
-    <p>garectechnology@gmail.com</p>
+    <a href="https://www.instagram.com/garec_technology_tiger/" target="_blank" rel="noopener">instagram</a>
+    <span>garectechnology@gmail.com</span>
+    <span class="tagline">Frame Builders ⊕ Slightly Unpredictable Technology Tiger ©©</span>
   </footer>
 
   <!-- INFO (otevírá se přes #info) -->

@@ -23,11 +23,17 @@ const L_VANTA = { text: 'Vanta lab', url: 'https://www.vantalab.cz/' };
 
 // tema: 'tmave' (černé pozadí, bílý text) | 'svetle' (bílé pozadí, černý text)
 // galerie: w = šířka 12 (celá) | 6 (polovina) | 4 (třetina); stred: true = na střed, užší
-// beta: odkaz na podstránku s 3D modelem, zobrazí se nad fotkami jako „3D (beta)“ (nepovinné)
+// pruh: barvy pruhu nahoře [barva, poměr šířky]
+// foto: fotka ve sloupci na hlavní stránce
+// vyrez: sbalený sloupec — [výška fotky v % sloupce, X a Y středového složení v % fotky];
+//        díky tomu jsou všechna kola ve stejném měřítku a sbalený pruh ukazuje stejné místo
+// beta: odkaz na podstránku s 3D modelem, zobrazí se v popisku a v detailu jako „3D (beta)“ (nepovinné)
 
 window.KOLA = [
   {
     id: 'g4-3', nazev: 'G4.3', tema: 'tmave',
+    pruh: [['#061735', 35], ['#f22627', 33], ['#06ffd2', 32]],
+    foto: 'img/g4-3.webp', vyrez: [175.6, 46.3, 73.5],
     cover: IMG + '2026/11/g43cover-scaled-960x1200-fit.webp',
     odkazy: [L_GAREC, L_RADIM],
     text: ['G 4.3 Gravel 202 MO', TYM, `foto: ${FILKO}`],
@@ -45,6 +51,8 @@ window.KOLA = [
   },
   {
     id: 'g4-2', nazev: 'G4.2', tema: 'tmave',
+    pruh: [['#e6d7b6', 1]],
+    foto: 'img/g4-2.webp', vyrez: [178.2, 46.4, 72.2],
     cover: IMG + '2026/11/g42cover-scaled-960x1200-fit.webp',
     odkazy: [L_GAREC, L_RADIM],
     text: ['G 4.2 Gravel 2026 MD', TYM, `foto: ${FILKO}`],
@@ -55,6 +63,8 @@ window.KOLA = [
   },
   {
     id: 'g4-1', nazev: 'G4.1', tema: 'tmave',
+    pruh: [['#d0fd42', 85], ['#f51418', 15]],
+    foto: 'img/g4-1.webp', vyrez: [175.2, 47.8, 72.2],
     cover: IMG + '2026/11/g41cover-scaled-960x1200-fit.webp',
     odkazy: [L_GAREC, L_RADIM],
     text: ['G4.1 Gravel 2026 LN', TYM, `foto: ${FILKO}`],
@@ -64,6 +74,8 @@ window.KOLA = [
   },
   {
     id: 'g3', nazev: 'G3', tema: 'svetle',
+    pruh: [['#966bbd', 1]],
+    foto: 'img/g3.webp', vyrez: [154.8, 45.0, 70.4],
     cover: IMG + '2025/11/g3_zemla_01-02_studio0517-copy_3200px-pruh-neu-scaled-960x1200-fit.jpg',
     odkazy: [L_GAREC, L_ONDRA, L_RADIM],
     text: ['G3 Gravel 2025 MK', TYM, `foto: ${ZEMLA}`],
@@ -77,6 +89,8 @@ window.KOLA = [
   },
   {
     id: 'g2', nazev: 'G2', tema: 'svetle',
+    pruh: [['#6938df', 1]],
+    foto: 'img/g2.webp', vyrez: [164.8, 45.8, 69.1],
     cover: IMG + '2025/11/g2__zemla_01-02_studio0483-pruh-neu-scaled-960x1200-fit.jpg',
     odkazy: [L_GAREC, L_RADIM, L_ONDRA, L_VANTA],
     text: ['G2 Gravel 2025', TYM, `foto: ${ZEMLA}`],
@@ -96,6 +110,8 @@ window.KOLA = [
   },
   {
     id: 'g1', nazev: 'G1', tema: 'svetle',
+    pruh: [['#8a8a8e', 1]],
+    foto: 'img/g1.webp', vyrez: [161.8, 44.3, 67.4],
     cover: IMG + '2025/08/g1__zemla_01-02_studio0474-pruh-scaled-960x1200-fit.jpg',
     odkazy: [L_GAREC, L_RADIM, L_ONDRA, L_VANTA],
     text: ['Girona 1 Gravel 2024', TYM],
